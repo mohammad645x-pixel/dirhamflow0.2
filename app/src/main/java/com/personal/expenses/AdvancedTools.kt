@@ -127,7 +127,7 @@ fun AdvancedToolsScreen(dao: ExpenseDao) {
 }
 
 @Composable
-private fun PinUnlockScreen(onUnlock: (String) -> Boolean) {
+fun PinUnlockScreen(onUnlock: (String) -> Boolean) {
     var value by remember { mutableStateOf("") }
     var error by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center) {
