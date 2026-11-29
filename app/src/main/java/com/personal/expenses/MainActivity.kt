@@ -1194,11 +1194,3 @@ fun ExpenseAppScreen(
         )
     }
 }
-@Composable
-fun PinUnlockScreen(
-    onUnlocked: () -> Unit = {}
-) {
-    LaunchedEffect(Unit) {
-        onUnlocked()
-    }
-}
