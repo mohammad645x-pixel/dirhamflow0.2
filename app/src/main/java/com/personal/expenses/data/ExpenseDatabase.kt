@@ -2,6 +2,7 @@ package com.personal.expenses.data
 
 import android.content.Context
 import androidx.room.*
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.personal.expenses.parser.LimitPeriod
 import com.personal.expenses.parser.TxType
@@ -58,6 +59,12 @@ interface ExpenseDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertTransaction(tx: TransactionEntity): Long
 
+    @Update
+    suspend fun updateTransaction(tx: TransactionEntity)
+
+    @Delete
+    suspend fun deleteTransaction(tx: TransactionEntity)
+
     @Query("SELECT * FROM category_limits")
     fun observeCategoryLimits(): Flow<List<CategoryLimitEntity>>
 
@@ -102,7 +109,6 @@ abstract class ExpenseDatabase : RoomDatabase() {
                     ExpenseDatabase::class.java,
                     "expenses_local.db"
                 )
-                    // Existing transactions are preserved, but previously saved SMS bodies are erased.
                     .addMigrations(MIGRATION_1_2)
                     .build()
                 INSTANCE = instance
